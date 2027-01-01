@@ -1,6 +1,7 @@
 ---
 search:
   exclude: true
+title: Общее
 ---
 
 ## **Что это за сервер?**

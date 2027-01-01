@@ -1,5 +1,5 @@
 site_name: EmpireProjekt Wiki
-site_url: https://EmpireProjekt.ru
+site_url: https://astra-interactive.github.io/EmpireNetwork/
 site_author: Roman Makeev
 site_description: >-
   Empire Projekt wiki
@@ -15,13 +15,15 @@ copyright: Copyright &copy; 2023 - 2026 Roman Makeev
 # Configuration
 theme:
   name: 'material'
+  # Оформление Material, на нём держится тема empire.css
+  variant: classic
   custom_dir: src/overrides
   # Don't include MkDocs' JavaScript
   include_search_page: false
   search_index_only: true
 
   # Default values, taken from mkdocs_theme.yml
-  language: en
+  language: ru
   features:
     - announce.dismiss
     - content.action.edit
@@ -50,26 +52,13 @@ theme:
     - search.suggest
     - toc.follow
     # - toc.integrate
-  palette:
-    # Первая запись — тема по умолчанию (светлая, палитра Warm Retro).
-    # Обе схемы (warm-retro, warm-retro-dark) описаны в src/overrides/assets/stylesheets/warm-retro.css
-    - scheme: warm-retro
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-sunny
-        name: Переключить на тёмную тему
-    - scheme: warm-retro-dark
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-night
-        name: Переключить на светлую тему
-  font:
-    text: Roboto
-    code: Roboto Mono
-  favicon: media/logo.png
-  logo: media/logo.png
+  # Тема одна и описана в src/overrides/assets/stylesheets/empire.css.
+  # Блока palette нет намеренно: без него нет переключателя, а цвета из empire.css заданы на :root,
+  # поэтому сохранённый в браузере старый выбор темы ни на что не влияет.
+  # Шрифты лежат в src/overrides/assets/fonts, Google Fonts не подключаются
+  font: false
+  favicon: assets/images/logo.png
+  logo: assets/images/logo.png
   icon:
     logo: logo
 

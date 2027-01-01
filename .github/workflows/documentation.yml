@@ -1,4 +1,4 @@
-# Builds the MkDocs (Material) site and publishes it to the gh-pages branch.
+# Builds the site with Zensical and publishes it to the gh-pages branch.
 # GitHub Pages must be configured to serve from the gh-pages branch.
 name: Documentation
 
@@ -10,7 +10,7 @@ on:
 
 # GITHUB_TOKEN is read-only by default in organizations, but read/write in
 # personal accounts. Declaring the permissions explicitly makes the workflow
-# behave identically in both cases: mkdocs gh-deploy needs to push gh-pages.
+# behave identically in both cases: ghp-import needs to push gh-pages.
 permissions:
   contents: write
 
@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   deploy-docs:
-    name: Build and deploy MkDocs site
+    name: Build and deploy the wiki
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -36,8 +36,13 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Install MkDocs Material and plugins
-        run: pip install mkdocs-material mkdocs-minify-plugin
+      # Zensical version is also pinned in docker-compose.yml.
+      - name: Install Zensical
+        run: pip install zensical==0.1.8 ghp-import==2.1.0
 
-      - name: Build and deploy to gh-pages
-        run: mkdocs gh-deploy --force
+      - name: Build the site
+        run: zensical build --clean
+
+      # Zensical has no gh-deploy; ghp-import is what mkdocs gh-deploy used to push the branch.
+      - name: Publish to gh-pages
+        run: ghp-import --no-jekyll --force --push --message "Deployed ${GITHUB_SHA::7} with Zensical" site

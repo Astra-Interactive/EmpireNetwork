@@ -141,28 +141,6 @@ not_in_nav: |
 
 # Page tree
 nav:
-  - "Общее":
-      - gettingstarted/index.md
-      - "Первые шаги": gettingstarted/firstentry.md
-      - "Мобильное Приложение": gettingstarted/mobile.md
-      - "Основное":
-          - "Вайпы": gettingstarted/general/wipes.md
-          - "Правила": gettingstarted/general/rules.md
-          - "FAQ": gettingstarted/general/faq.md
-      - "Экономика":
-          - "Основной заработок": gettingstarted/money/main.md
-          - "Рынок": gettingstarted/money/market.md
-          - "Квесты": gettingstarted/money/quests.md
-      - "Механики":
-          - "Общее": gettingstarted/mechanics/general.md
-          - "Рейтинг": gettingstarted/mechanics/rating.md
-          - "Концепция душ": gettingstarted/mechanics/souls.md
-          - "Игровой чат": gettingstarted/mechanics/chat.md
-          - "Мир Артов и Карта": gettingstarted/mechanics/arts_map.md
-          - "Города": gettingstarted/mechanics/towns.md
-          - "Новые предметы": gettingstarted/newitems.md
-          - "Читы": gettingstarted/mechanics/cheats.md
-          - "Картины": gettingstarted/mechanics/artmap.md
   - "EmpireSMP":
       - smp/index.md
       - "Первый день": smp/start.md
@@ -190,7 +168,7 @@ nav:
           - "Отличия от обычной игры": smp/mechanics.md
           - "Чат, ссылки, рейтинг": smp/chat.md
           - "Частые вопросы": smp/faq.md
-          - "Правила": gettingstarted/general/rules.md
+          - "Правила": smp/rules.md
   - "EmpireVanilla":
       - vanilla/index.md
       - "Новичку": vanilla/start.md

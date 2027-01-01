@@ -1,7 +1,10 @@
+# Локальный просмотр вики: http://localhost:8001/EmpireNetwork/ (http://localhost:8001 перенаправляет туда).
+# Имя сервиса оставлено прежним, чтобы `docker compose up -d` заменил старый контейнер на том же порту.
 services:
   mkdocs:
-    image: squidfunk/mkdocs-material:latest
+    image: zensical/zensical:0.1.8
+    command: serve --dev-addr=0.0.0.0:8000
     ports:
-      - 8000:8000
+      - 8001:8000
     volumes:
       - ./:/docs

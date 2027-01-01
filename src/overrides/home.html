@@ -1,44 +1,32 @@
-{#-
-This file was automatically generated - do not edit
--#}
 {% extends "main.html" %}
 {% block tabs %}
 {{ super() }}
-<style>.md-header{position:initial}.md-main{flex-grow:0}.md-main__inner{margin:0}.md-content{display:none}.mdx-container--home{flex-grow:1}@media screen and (min-width:60em){.md-main .md-sidebar--secondary{display:none}}@media screen and (min-width:76.25em){.md-sidebar--primary{display:none}}</style>
-<section class="mdx-container mdx-container--home">
-    <div class="md-grid md-typeset">
-        <div class="mdx-hero">
-            <div class="mdx-hero__image" style="border-radius: 8px">
-                <img src="banner.png" alt="" width="1659" height="1200" draggable="false" style="border-radius: 8px">
+<style>.md-header{position:initial}.md-main{flex-grow:0}.md-main__inner{margin:0}.md-content{display:none}.es-home{flex-grow:1}@media screen and (min-width:60em){.md-main .md-sidebar--secondary{display:none}}@media screen and (min-width:76.25em){.md-sidebar--primary{display:none}}</style>
+<section class="es-home">
+    <div class="es-home__inner">
+        <div class="es-home__text">
+            <p class="es-home__brand">Empire Projekt</p>
+            <h1><span>Просто.</span> <span>Начни.</span> <span>Играть.</span></h1>
+            <p class="es-home__lead">Изучите вики нашего сервера, чтобы понимать, что к чему</p>
+            <div class="es-home__wikis">
+                <a href="{{ 'gettingstarted/' | url }}" title="Документация EmpireSMP" class="es-button es-button--gold">
+                    Начать играть на EmpireSMP
+                </a>
+                <a href="{{ 'vanilla/' | url }}" title="Документация EmpireVanilla" class="es-button es-button--green">
+                    Начать играть на EmpireVanilla
+                </a>
             </div>
-            <div class="mdx-hero__content">
-                <h1>Empire Projekt</h1>
-                <h1>Просто. Начни. Играть.</h1>
-                <p>Изучите вики нашего сервера, чтобы понимать, что к чему</p>
-
-                <div class="md-buttons">
-                    <a href="{{ 'gettingstarted/' | url }}" title="Документация EmpireSMP" class="md-button">
-                        Начать играть на EmpireSMP
-                    </a>
-                    <a href="{{ 'vanilla/' | url }}" title="Документация EmpireVanilla" class="md-button">
-                        Начать играть на EmpireVanilla
-                    </a>
-                    <a href="https://discord.com/invite/Gwukdr8" title="Join the Discord" class="md-button">
-                        Вступить в Дискорд
-                    </a>
-                    <a href="https://t.me/empiresmp_discussion" title="Join the TG" class="md-button">
-                        Присоединиться в TG-chat
-                    </a>
-                    <a href="https://boosty.to/empireprojekt/donate" title="Join the TG" class="md-button">
-                        Поддержать на BoostY
-                    </a>
-                </div>
+            <div class="es-home__links">
+                <a href="https://discord.com/invite/Gwukdr8" class="es-button">Вступить в Дискорд</a>
+                <a href="https://t.me/empiresmp_discussion" class="es-button">Вступить в чат Telegram</a>
+                <a href="https://boosty.to/empireprojekt/donate" class="es-button">Поддержать на Boosty</a>
             </div>
+        </div>
+        <div class="es-home__scene">
+            <img src="{{ 'assets/images/home-evening.webp' | url }}" alt="" width="1731" height="1213" draggable="false">
         </div>
     </div>
 </section>
 {% endblock %}
 {% block content %}
-{% endblock %}
-{% block footer %}
 {% endblock %}

@@ -1,0 +1,13 @@
+{% extends "main.html" %}
+{% block content %}
+<div class="es-lost">
+    <img src="{{ 'assets/images/free-plot.png' | url }}" alt="">
+    <h1>Страница не найдена</h1>
+    <p>Такого адреса в вики нет. Откройте вики своего сервера или найдите страницу через поиск.</p>
+    <div class="es-lost__actions">
+        <a href="{{ 'gettingstarted/' | url }}" class="md-button md-button--primary">Вики EmpireSMP</a>
+        <a href="{{ 'vanilla/' | url }}" class="md-button es-button--green">Вики EmpireVanilla</a>
+        <a href="{{ '.' | url }}" class="md-button">На главную</a>
+    </div>
+</div>
+{% endblock %}

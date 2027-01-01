@@ -92,6 +92,9 @@ markdown_extensions:
   - md_in_html
   - toc:
       permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
   - pymdownx.arithmatex:
       generic: true
   - pymdownx.betterem:
@@ -141,26 +144,33 @@ not_in_nav: |
 # Page tree
 nav:
   - "EmpireSMP":
-      - gettingstarted/index.md
-      - "Первые шаги": gettingstarted/firstentry.md
-      - "Мобильное Приложение": gettingstarted/mobile.md
-      - "Основное":
-          - "Вайпы": gettingstarted/general/wipes.md
+      - smp/index.md
+      - "Первый день": smp/start.md
+      - "Деньги":
+          - "Как заработать": smp/money.md
+          - "Задания": smp/quests.md
+          - "Магазин сервера": smp/shop.md
+          - "Заказы": smp/orders.md
+          - "Рынок": smp/market.md
+          - "Свой магазин": smp/player-shops.md
+      - "Дом и соседи":
+          - "Торговая улица": smp/street.md
+          - "Города и приват": smp/towns.md
+          - "Телепорты и дома": smp/travel.md
+          - "Смерть и душа": smp/death.md
+      - "Чем заняться":
+          - "Арена и PvP": smp/arena.md
+          - "Титулы": smp/titles.md
+          - "События и рекорды": smp/events.md
+          - "Расписание мира": smp/world.md
+          - "Картины": smp/art.md
+      - "Справка":
+          - "Все команды": smp/commands.md
+          - "Меню, бустеры, погода": smp/menu.md
+          - "Отличия от обычной игры": smp/mechanics.md
+          - "Чат, ссылки, рейтинг": smp/chat.md
+          - "Частые вопросы": smp/faq.md
           - "Правила": gettingstarted/general/rules.md
-          - "FAQ": gettingstarted/general/faq.md
-      - "Экономика":
-          - "Основной заработок": gettingstarted/money/main.md
-          - "Квесты": gettingstarted/money/quests.md
-      - "Механики":
-          - "Общее": gettingstarted/mechanics/general.md
-          - "Рейтинг": gettingstarted/mechanics/rating.md
-          - "Концепция душ": gettingstarted/mechanics/souls.md
-          - "Игровой чат": gettingstarted/mechanics/chat.md
-          - "Мир Артов и Карта": gettingstarted/mechanics/arts_map.md
-          - "Города": gettingstarted/mechanics/towns.md
-          - "Новые предметы": gettingstarted/newitems.md
-          - "Читы": gettingstarted/mechanics/cheats.md
-          - "Картины": gettingstarted/mechanics/artmap.md
   - "EmpireVanilla":
       - vanilla/index.md
       - "Новичку": vanilla/start.md

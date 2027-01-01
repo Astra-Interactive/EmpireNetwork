@@ -379,6 +379,21 @@ body {
   max-width: 100%;
 }
 
+/* Картинка отдельным абзацем: по центру колонки, в пиксельной рамке панели.
+   content-box оставляет снимку его ширину, а max-width вычитает поля и внешний контур */
+.md-typeset p > img:only-child {
+  display: block;
+  box-sizing: content-box;
+  max-width: calc(100% - 6 * var(--es-px));
+  margin-inline: auto;
+  padding: calc(2 * var(--es-px));
+  background: var(--es-panel);
+  box-shadow:
+    var(--es-outline),
+    inset var(--es-px) var(--es-px) 0 var(--es-panel-light),
+    inset calc(-1 * var(--es-px)) calc(-1 * var(--es-px)) 0 var(--es-panel-shade);
+}
+
 .md-content__button {
   color: var(--es-muted);
 }

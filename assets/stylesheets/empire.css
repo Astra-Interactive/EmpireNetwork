@@ -1,0 +1,1243 @@
+/*
+ * Единственная тема вики: дизайн сайта EmpireSMP (empireprojekt.ru).
+ * Цвета и размеры взяты из тем сайта (EmpirePalette, EmpireColors, EmpireBevel)
+ * и объявлены один раз в переменных ниже.
+ */
+
+@font-face {
+  font-family: "Russo One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/russo-one-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+20, U+A0, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+2116;
+}
+@font-face {
+  font-family: "Russo One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/russo-one-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/onest-cyrillic-500-normal.woff2") format("woff2");
+  unicode-range: U+D, U+20, U+A0, U+301, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/onest-cyrillic-700-normal.woff2") format("woff2");
+  unicode-range: U+D, U+20, U+A0, U+301, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/onest-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+329, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/onest-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+329, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+@property --es-face {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --es-face-top {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/* Переменные                                                          */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Поверхности */
+  --es-page: #0b0b0b;
+  --es-surface: #241f1b;
+  --es-panel: #352e29;
+  --es-panel-light: #6f6358;
+  --es-panel-shade: #1b1714;
+  --es-cell: #2b2521;
+  --es-cell-hover: #3a322c;
+  --es-cell-current: #3d342d;
+  --es-cell-light: #413932;
+  --es-cell-shade: #191512;
+  --es-frame: #0f0c0a;
+  --es-edge: #51473f;
+  --es-well: #1a1613;
+  --es-well-shade: #0b0908;
+  --es-night: #12101f;
+  --es-veil: rgba(6, 5, 5, 0.8);
+  --es-code-shade: rgba(0, 0, 0, 0.42);
+
+  /* Текст и акценты */
+  --es-text: #fdeed3;
+  --es-hint: #c9b9a4;
+  --es-muted: #8a7c70;
+  --es-gold: #ffc021;
+  --es-gold-soft: #ffd97a;
+  --es-gold-trace: rgba(255, 192, 33, 0.45);
+  --es-gold-wash: rgba(255, 192, 33, 0.14);
+  --es-on-gold: #2b1206;
+  --es-command: #ffe28a;
+  --es-focus: #74cbf7;
+  --es-heading-shadow: #6d4024;
+  --es-green: #a6e88a;
+  --es-blue: #93c8ff;
+  --es-violet: #c3b4ff;
+  --es-red: #ff8f7a;
+
+  /* Пиксель и объём */
+  --es-px: 3px;
+  --es-outline:
+    0 calc(-1 * var(--es-px)) 0 var(--es-edge),
+    0 var(--es-px) 0 var(--es-edge),
+    calc(-1 * var(--es-px)) 0 0 var(--es-edge),
+    var(--es-px) 0 0 var(--es-edge);
+  --es-panel-shadow:
+    0 calc(-1 * var(--es-px)) 0 var(--es-page),
+    0 var(--es-px) 0 var(--es-page),
+    calc(-1 * var(--es-px)) 0 0 var(--es-page),
+    var(--es-px) 0 0 var(--es-page),
+    inset var(--es-px) var(--es-px) 0 var(--es-panel-light),
+    inset calc(-1 * var(--es-px)) calc(-1 * var(--es-px)) 0 var(--es-panel-shade);
+  --es-cell-shadow:
+    inset var(--es-px) var(--es-px) 0 var(--es-cell-light),
+    inset calc(-1 * var(--es-px)) calc(-1 * var(--es-px)) 0 var(--es-cell-shade);
+  --es-well-shadow: var(--es-outline), inset 0 var(--es-px) 0 var(--es-well-shade);
+
+  --es-font-heading: "Russo One", Impact, sans-serif;
+  --es-motion: 150ms;
+
+  /* Ритм текста: интервалы в em считаются от размера шрифта того блока, где применены */
+  --es-line: 1.5;
+  --es-gap-block: 0.75em;
+  --es-gap-item: 0.25em;
+  --es-gap-heading: 1.07em;
+  --es-gap-h1-bottom: 0.8rem;
+  --es-gap-h2-bottom: 0.5em;
+  --es-gap-h3-bottom: 0.6em;
+  --es-gap-admonition: 1em;
+  --es-page-top: 0.6rem;
+  --es-cell-pad: 0.4rem 0.9rem;
+  --es-cell-pad-narrow: 0.35rem 0.6rem;
+
+  /* Меню и «Содержание» на широком экране; выдвижное меню телефона не ужимается */
+  --es-nav-pad-block: 0.125rem;
+  --es-nav-pad-inline: 0.5rem;
+  --es-nav-gap: 0.1rem;
+  --es-nav-section: 0.5rem;
+}
+
+/* Переменные Material */
+:root {
+  color-scheme: dark;
+
+  /* Оформление само собирает из этой переменной font-family и добавляет запасные шрифты;
+     для кода оставлен его системный моноширинный набор */
+  --md-text-font: "Onest";
+
+  /* Окно поиска читает цвета тройками RGB: это --es-text, --es-surface, --es-panel и --es-veil */
+  --color-foreground: 253 238 211;
+  --color-background: 36 31 27;
+  --color-background-subtle: 53 46 41;
+  --color-backdrop: 6 5 5;
+
+  --md-default-fg-color: var(--es-text);
+  --md-default-fg-color--light: var(--es-hint);
+  --md-default-fg-color--lighter: var(--es-muted);
+  --md-default-fg-color--lightest: var(--es-cell-hover);
+  --md-default-bg-color: var(--es-page);
+  --md-default-bg-color--light: rgba(11, 11, 11, 0.7);
+  --md-default-bg-color--lighter: rgba(11, 11, 11, 0.3);
+  --md-default-bg-color--lightest: rgba(11, 11, 11, 0.12);
+
+  --md-primary-fg-color: var(--es-surface);
+  --md-primary-fg-color--light: var(--es-panel);
+  --md-primary-fg-color--dark: var(--es-frame);
+  --md-primary-bg-color: var(--es-text);
+  --md-primary-bg-color--light: var(--es-hint);
+
+  --md-accent-fg-color: var(--es-gold);
+  --md-accent-fg-color--transparent: var(--es-gold-wash);
+  --md-accent-bg-color: var(--es-on-gold);
+  --md-accent-bg-color--light: var(--es-on-gold);
+
+  --md-code-fg-color: var(--es-text);
+  --md-code-bg-color: var(--es-well);
+  --md-code-bg-color--light: var(--es-well);
+  --md-code-bg-color--lighter: var(--es-well);
+  --md-code-hl-color: var(--es-gold);
+  --md-code-hl-color--light: var(--es-gold-wash);
+  --md-code-hl-number-color: var(--es-red);
+  --md-code-hl-special-color: var(--es-violet);
+  --md-code-hl-function-color: var(--es-blue);
+  --md-code-hl-constant-color: var(--es-gold-soft);
+  --md-code-hl-keyword-color: var(--es-gold);
+  --md-code-hl-string-color: var(--es-green);
+  --md-code-hl-name-color: var(--es-text);
+  --md-code-hl-operator-color: var(--es-hint);
+  --md-code-hl-punctuation-color: var(--es-hint);
+  --md-code-hl-comment-color: var(--es-hint);
+  --md-code-hl-generic-color: var(--es-hint);
+  --md-code-hl-variable-color: var(--es-hint);
+
+  --md-typeset-color: var(--es-text);
+  --md-typeset-a-color: var(--es-gold);
+  --md-typeset-mark-color: var(--es-gold-wash);
+  --md-typeset-del-color: rgba(255, 143, 122, 0.2);
+  --md-typeset-ins-color: rgba(166, 232, 138, 0.18);
+  --md-typeset-kbd-color: var(--es-panel);
+  --md-typeset-kbd-accent-color: var(--es-panel-light);
+  --md-typeset-kbd-border-color: var(--es-frame);
+  --md-typeset-table-color: var(--es-cell);
+  --md-typeset-table-color--light: var(--es-cell);
+
+  --md-admonition-fg-color: var(--es-text);
+  --md-admonition-bg-color: var(--es-surface);
+
+  --md-warning-fg-color: var(--es-on-gold);
+  --md-warning-bg-color: var(--es-gold);
+
+  --md-footer-fg-color: var(--es-text);
+  --md-footer-fg-color--light: var(--es-hint);
+  --md-footer-fg-color--lighter: var(--es-hint);
+  --md-footer-bg-color: var(--es-surface);
+  --md-footer-bg-color--dark: var(--es-surface);
+
+  --md-shadow-z1: none;
+  --md-shadow-z2: 0 0.6rem 1rem rgba(0, 0, 0, 0.45);
+  --md-shadow-z3: 0 0.6rem 1.2rem rgba(0, 0, 0, 0.55);
+}
+
+/* ------------------------------------------------------------------ */
+/* Основа                                                              */
+/* ------------------------------------------------------------------ */
+
+body {
+  font-weight: 500;
+}
+
+::selection {
+  background: var(--es-gold);
+  color: var(--es-on-gold);
+}
+
+.md-typeset {
+  font-size: 0.85rem;
+  line-height: var(--es-line);
+}
+
+.md-main__inner {
+  margin-top: var(--es-page-top);
+}
+
+.md-typeset p,
+.md-typeset ul,
+.md-typeset ol,
+.md-typeset dl,
+.md-typeset blockquote,
+.md-typeset figure,
+.md-typeset pre {
+  margin-top: var(--es-gap-block);
+  margin-bottom: var(--es-gap-block);
+}
+
+.md-typeset .highlight,
+.md-typeset .md-typeset__scrollwrap {
+  margin-top: var(--es-gap-block);
+  margin-bottom: var(--es-gap-block);
+}
+
+.md-typeset ul li,
+.md-typeset ol li {
+  margin-bottom: var(--es-gap-item);
+}
+
+.md-typeset ul li p,
+.md-typeset ol li p,
+.md-typeset ul li ul,
+.md-typeset ul li ol,
+.md-typeset ol li ul,
+.md-typeset ol li ol {
+  margin-top: var(--es-gap-item);
+  margin-bottom: var(--es-gap-item);
+}
+
+.md-typeset strong,
+.md-typeset b,
+.md-typeset th,
+.md-typeset dt {
+  font-weight: 700;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  color: var(--es-text);
+  font-family: var(--es-font-heading);
+  font-weight: 400;
+  letter-spacing: 0;
+  overflow-wrap: break-word;
+}
+
+.md-typeset h1 {
+  margin-bottom: var(--es-gap-h1-bottom);
+  font-size: clamp(1.7rem, 1.25rem + 2vw, 2.5rem);
+  line-height: 1.08;
+}
+
+.md-typeset h2 {
+  margin: var(--es-gap-heading) 0 var(--es-gap-h2-bottom);
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.md-typeset h3 {
+  margin: var(--es-gap-heading) 0 var(--es-gap-h3-bottom);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.md-typeset h2 + h3 {
+  margin-top: var(--es-gap-h3-bottom);
+}
+
+.md-typeset h4 {
+  margin: var(--es-gap-block) 0;
+  font-size: 0.95rem;
+}
+
+.md-typeset h5,
+.md-typeset h6 {
+  color: var(--es-hint);
+  text-transform: none;
+}
+
+.md-typeset h1 strong,
+.md-typeset h2 strong,
+.md-typeset h3 strong {
+  font-weight: 400;
+}
+
+.md-typeset a:not(.md-button, .headerlink, .tabbed-labels a) {
+  text-decoration: underline;
+  text-decoration-color: var(--es-gold-trace);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.md-typeset a:not(.md-button, .headerlink, .tabbed-labels a):hover {
+  color: var(--es-gold-soft);
+  text-decoration-color: currentcolor;
+}
+
+/* Невидимый знак ¶ не занимает места в строке, иначе у длинных заголовков он переносится
+   и оставляет под ними пустую строку. [dir] нужен, чтобы перебить отступ темы Material */
+[dir] .md-typeset .headerlink {
+  position: absolute;
+  margin-left: 0.3em;
+  color: var(--es-muted);
+}
+
+/* ¶ после строки во всю ширину выходит за край колонки: обрезаем, чтобы страница не ездила вбок */
+.md-content {
+  position: relative; /* без этого абсолютный ¶ не обрезается */
+  overflow-x: clip;
+}
+
+.md-typeset hr {
+  margin: var(--es-gap-heading) 0;
+  border-bottom: var(--es-px) solid var(--es-cell);
+}
+
+.md-typeset img,
+.md-typeset video,
+.md-typeset iframe {
+  max-width: 100%;
+}
+
+/* Картинка отдельным абзацем: по центру колонки, в пиксельной рамке панели.
+   content-box оставляет снимку его ширину, а max-width вычитает поля и внешний контур */
+.md-typeset p > img:only-child {
+  display: block;
+  box-sizing: content-box;
+  max-width: calc(100% - 6 * var(--es-px));
+  margin-inline: auto;
+  padding: calc(2 * var(--es-px));
+  background: var(--es-panel);
+  box-shadow:
+    var(--es-outline),
+    inset var(--es-px) var(--es-px) 0 var(--es-panel-light),
+    inset calc(-1 * var(--es-px)) calc(-1 * var(--es-px)) 0 var(--es-panel-shade);
+}
+
+.md-content__button {
+  color: var(--es-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Кнопки                                                              */
+/* ------------------------------------------------------------------ */
+
+.es-button,
+.md-typeset .md-button {
+  --es-face: #453c36;
+  --es-face-top: #4f453e;
+  --es-face-hover: #51473f;
+  --es-face-top-hover: #5c5148;
+  --es-light: #8a7c70;
+  --es-shade: #2c2622;
+  --es-rim: #171310;
+  --es-label: var(--es-text);
+
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: var(--es-px);
+  padding: 2px 22px 6px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--es-face-top) 52%, var(--es-face) 52%);
+  box-shadow:
+    0 calc(-1 * var(--es-px)) 0 var(--es-rim),
+    0 var(--es-px) 0 var(--es-rim),
+    calc(-1 * var(--es-px)) 0 0 var(--es-rim),
+    var(--es-px) 0 0 var(--es-rim),
+    inset 0 var(--es-px) 0 var(--es-light),
+    inset 0 calc(-2 * var(--es-px)) 0 var(--es-shade),
+    inset var(--es-px) 0 0 var(--es-face-top),
+    inset calc(-1 * var(--es-px)) 0 0 var(--es-shade);
+  color: var(--es-label);
+  font-family: var(--es-font-heading);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.es-button::before,
+.md-typeset .md-button::before {
+  content: "";
+  position: absolute;
+  top: calc(2 * var(--es-px));
+  left: calc(2 * var(--es-px));
+  width: var(--es-px);
+  height: var(--es-px);
+  background: var(--es-light);
+  box-shadow:
+    var(--es-px) 0 0 var(--es-light),
+    0 var(--es-px) 0 var(--es-light);
+}
+
+.es-button:hover,
+.es-button:focus-visible,
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+  --es-face: var(--es-face-hover);
+  --es-face-top: var(--es-face-top-hover);
+
+  color: var(--es-label);
+}
+
+.es-button:active,
+.md-typeset .md-button:active {
+  padding-top: 6px;
+  padding-bottom: 2px;
+  background: var(--es-face);
+  box-shadow:
+    0 calc(-1 * var(--es-px)) 0 var(--es-rim),
+    0 var(--es-px) 0 var(--es-rim),
+    calc(-1 * var(--es-px)) 0 0 var(--es-rim),
+    var(--es-px) 0 0 var(--es-rim),
+    inset 0 5px 0 var(--es-shade),
+    inset 0 calc(-1 * var(--es-px)) 0 var(--es-face-top);
+}
+
+.es-button:active::before,
+.md-typeset .md-button:active::before {
+  display: none;
+}
+
+.es-button--gold,
+.md-typeset .md-button--primary {
+  --es-face: var(--es-gold);
+  --es-face-top: #ffcd45;
+  --es-face-hover: #ffce4a;
+  --es-face-top-hover: #ffdb70;
+  --es-light: #fff2b0;
+  --es-shade: #d4850f;
+  --es-rim: #4a2314;
+  --es-label: var(--es-on-gold);
+}
+
+.es-button--green,
+.md-typeset .md-button.es-button--green {
+  --es-face: #3bb552;
+  --es-face-top: #4ec465;
+  --es-face-hover: #4bc562;
+  --es-face-top-hover: #62d277;
+  --es-light: #c3f59b;
+  --es-shade: #1c8050;
+  --es-rim: #0c2b33;
+  --es-label: #04190d;
+}
+
+/* ------------------------------------------------------------------ */
+/* Плашка-объявление и шапка                                           */
+/* ------------------------------------------------------------------ */
+
+.md-banner {
+  background: var(--es-surface);
+  box-shadow: inset 0 calc(-1 * var(--es-px)) 0 var(--es-cell);
+  color: var(--es-hint);
+}
+
+.md-banner a:hover,
+.md-banner a:focus,
+.md-banner a:hover strong,
+.md-banner a:focus strong {
+  color: var(--es-gold);
+}
+
+.md-banner a:hover .twemoji,
+.md-banner a:focus .twemoji {
+  background-color: var(--es-text);
+}
+
+.md-typeset .mastodon,
+.md-banner .mastodon {
+  color: var(--es-blue);
+}
+
+.md-typeset .twitter,
+.md-banner .twitter {
+  color: var(--es-violet);
+}
+
+.md-banner__button {
+  color: var(--es-hint);
+}
+
+.md-header {
+  background-color: var(--es-page);
+  box-shadow: 0 var(--es-px) 0 var(--es-surface);
+  color: var(--es-text);
+}
+
+.md-header--shadow {
+  box-shadow: 0 var(--es-px) 0 var(--es-edge);
+}
+
+.md-header__inner {
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.md-header__title {
+  font-family: var(--es-font-heading);
+  font-size: 0.85rem;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.md-header__topic {
+  font-weight: 400;
+}
+
+/* ------------------------------------------------------------------ */
+/* Вкладки: панель из ячеек, как меню сайта                            */
+/* ------------------------------------------------------------------ */
+
+.md-tabs {
+  background-color: var(--es-page);
+  color: var(--es-text);
+}
+
+.md-tabs__list {
+  display: inline-flex;
+  padding: var(--es-px);
+  overflow: visible;
+  background: var(--es-frame);
+  box-shadow: var(--es-outline);
+  contain: none;
+}
+
+.md-tabs .md-tabs__list {
+  margin: 0.3rem calc(0.8rem + var(--es-px)) 0.5rem;
+}
+
+.md-tabs__item {
+  height: auto;
+  padding: 0;
+}
+
+.md-tabs__link {
+  display: flex;
+  align-items: center;
+  height: 2.2rem;
+  margin: 0;
+  padding: 0 1.1rem;
+  background: var(--es-cell);
+  box-shadow: var(--es-cell-shadow);
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 1;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link:focus-visible {
+  background: var(--es-cell-hover);
+  color: var(--es-text);
+}
+
+.md-tabs__item--active .md-tabs__link {
+  background: var(--es-cell-current);
+  box-shadow: inset 0 0 0 var(--es-px) var(--es-gold);
+  color: var(--es-gold);
+}
+
+/* ------------------------------------------------------------------ */
+/* Поиск                                                               */
+/* ------------------------------------------------------------------ */
+
+/* Здесь только кнопка в шапке. Окно поиска лежит в shadow DOM: цвета оно берёт из --color-* выше,
+   а углы и рамку ему задаёт assets/javascripts/search-theme.js */
+.md-search__button,
+.md-search__button:hover,
+.md-search__button:focus {
+  margin: var(--es-px);
+  border-radius: 0;
+  background-color: var(--es-well);
+  box-shadow: var(--es-well-shadow);
+  color: var(--es-hint);
+}
+
+.md-search__button:hover {
+  color: var(--es-text);
+}
+
+.md-search__button::after {
+  border-radius: 0;
+  background: var(--es-panel);
+}
+
+/* ------------------------------------------------------------------ */
+/* Боковое меню и оглавление                                           */
+/* ------------------------------------------------------------------ */
+
+.md-nav {
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.md-nav__title,
+.md-nav__item--section > .md-nav__link,
+.md-nav--lifted > .md-nav__list > .md-nav__item > .md-nav__link {
+  color: var(--es-text);
+  font-family: var(--es-font-heading);
+  font-weight: 400;
+}
+
+.md-nav__link[href] {
+  transition-property: color, background-color, box-shadow;
+}
+
+.md-nav__link[href]:hover {
+  background-color: var(--es-cell);
+  color: var(--es-text);
+}
+
+.md-nav__item .md-nav__link--passed {
+  color: var(--es-hint);
+}
+
+.md-nav__item .md-nav__link--active,
+.md-nav__item .md-nav__link--active[href]:hover {
+  color: var(--es-gold);
+  font-weight: 700;
+}
+
+.md-nav__link--active[href],
+.md-nav__container > .md-nav__link--active {
+  background-color: var(--es-cell-current);
+  box-shadow: inset var(--es-px) 0 0 var(--es-gold);
+}
+
+@media screen and (min-width: 60em) {
+  .md-sidebar--secondary .md-nav__item > .md-nav__link {
+    margin-top: var(--es-nav-gap);
+  }
+
+  .md-sidebar--secondary .md-nav__link[href] {
+    padding: var(--es-nav-pad-block) var(--es-nav-pad-inline);
+  }
+
+  /* Тень липкого заголовка рассчитана на пустой зазор под ним и затемняла первый пункт.
+     Фон заголовка остаётся непрозрачным: под ним прокручиваются пункты */
+  .md-sidebar--secondary .md-nav__title {
+    box-shadow: none;
+  }
+
+  /* 0.6rem — отступ списка оглавления в теме Material */
+  .md-sidebar--secondary .md-nav--secondary > .md-nav__title {
+    padding-inline-start: calc(0.6rem + var(--es-nav-pad-inline));
+  }
+
+  /* Тема добавляет списку отступ снизу и гасит его отрицательным margin у .md-nav: убираем оба */
+  .md-sidebar--secondary .md-nav {
+    margin-bottom: 0;
+  }
+
+  .md-sidebar--secondary .md-nav__list {
+    padding-bottom: 0;
+  }
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-nav__item > .md-nav__link {
+    margin-top: var(--es-nav-gap);
+  }
+
+  .md-sidebar--primary .md-nav__link[href] {
+    padding: var(--es-nav-pad-block) var(--es-nav-pad-inline);
+  }
+
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+    box-shadow: none;
+  }
+
+  .md-sidebar--primary .md-nav__title {
+    box-shadow: none;
+  }
+
+  /* WebKit округляет ширину подписи по содержимому вниз и ставит многоточие в «EmpireVanilla»: даём всю строку */
+  .md-sidebar--primary .md-nav__link > .md-ellipsis {
+    flex-grow: 1;
+  }
+
+  .md-nav--primary .md-nav__item--section {
+    margin: var(--es-nav-section) 0;
+  }
+
+  .md-nav--primary .md-nav__item--section:last-child {
+    margin-bottom: 0;
+  }
+
+  .md-sidebar--primary .md-nav {
+    margin-bottom: 0;
+  }
+
+  .md-sidebar--primary .md-nav__list {
+    padding-bottom: 0;
+  }
+
+  .md-nav__container > .md-nav__link[href] {
+    margin-top: 0;
+  }
+
+  /* У заголовка со ссылкой отступ уже есть на самой ссылке внутри, второй сдвигал его вправо */
+  .md-nav--primary .md-nav__item--section > .md-nav__link:not(.md-nav__container) {
+    padding-left: var(--es-nav-pad-inline);
+  }
+}
+
+@media screen and (max-width: 76.234375em) {
+  .md-sidebar--primary,
+  .md-sidebar--primary .md-sidebar__scrollwrap,
+  .md-nav--primary,
+  .md-nav--primary .md-nav {
+    background-color: var(--es-surface);
+  }
+
+  .md-nav--primary .md-nav__title,
+  .md-nav--primary .md-nav__title[for="__drawer"] {
+    background-color: var(--es-panel);
+    box-shadow: inset 0 calc(-1 * var(--es-px)) 0 var(--es-frame);
+    color: var(--es-text);
+    font-family: var(--es-font-heading);
+    font-weight: 400;
+  }
+
+  .md-nav__source {
+    background-color: var(--es-frame);
+    color: var(--es-text);
+  }
+
+  .md-nav--primary .md-nav__item {
+    border-top: var(--es-px) solid var(--es-cell);
+  }
+
+  .md-nav--primary .md-nav__link {
+    margin-top: 0;
+  }
+
+  .md-nav--primary .md-nav__title ~ .md-nav__list {
+    background: var(--es-surface);
+    box-shadow: none;
+  }
+}
+
+.md-overlay {
+  background-color: var(--es-veil);
+}
+
+/* ------------------------------------------------------------------ */
+/* Код и клавиши                                                       */
+/* ------------------------------------------------------------------ */
+
+.md-typeset code {
+  padding: 0.1em 0.4em;
+  border-radius: 0;
+  background-color: var(--es-surface);
+  box-decoration-break: clone;
+  color: var(--es-command);
+  font-weight: 700;
+}
+
+.md-typeset :is(table, .admonition, details) code {
+  background-color: var(--es-code-shade);
+}
+
+.md-typeset a code {
+  color: inherit;
+}
+
+.md-typeset pre {
+  margin-right: var(--es-px);
+  margin-left: var(--es-px);
+}
+
+.md-typeset pre > code {
+  border-radius: 0;
+  background-color: var(--es-well);
+  box-shadow: var(--es-well-shadow);
+  color: var(--es-text);
+  font-weight: 400;
+}
+
+.md-typeset .highlight .filename {
+  border-radius: 0;
+  background-color: var(--es-panel);
+}
+
+.md-code__button:hover {
+  color: var(--es-gold);
+}
+
+.md-typeset kbd {
+  border-radius: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Таблицы                                                             */
+/* ------------------------------------------------------------------ */
+
+.md-typeset__table {
+  display: block;
+  margin-bottom: 0;
+  padding: var(--es-px) calc(0.8rem + var(--es-px));
+}
+
+.md-typeset .md-typeset__table table:not([class]) {
+  display: table;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--es-well);
+  box-shadow: var(--es-outline);
+  font-size: 0.75rem;
+}
+
+.md-typeset .md-typeset__table table:not([class]) :is(th, td) {
+  padding: var(--es-cell-pad);
+  border-top: 0;
+  border-bottom: var(--es-px) solid var(--es-cell);
+  vertical-align: middle;
+}
+
+.md-typeset .md-typeset__table table:not([class]) tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.md-typeset .md-typeset__table table:not([class]) thead th {
+  color: var(--es-hint);
+}
+
+.md-typeset .md-typeset__table table:not([class]) tbody tr:hover {
+  background-color: var(--es-cell);
+  box-shadow: none;
+}
+
+/* Таблицы «параметр — значение» пишут с пустой строкой заголовка: не показываем её */
+.md-typeset table:not([class]) thead:not(:has(th:not(:empty))) {
+  display: none;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .md-typeset__table table:not([class]) :is(th, td) {
+    padding: var(--es-cell-pad-narrow);
+  }
+
+  .md-typeset table code {
+    padding: 0.1em 0.2em;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Врезки                                                              */
+/* ------------------------------------------------------------------ */
+
+.md-typeset .admonition,
+.md-typeset details {
+  --es-adm: var(--es-blue);
+
+  margin: var(--es-gap-admonition) var(--es-px);
+  border: 0;
+  border-radius: 0;
+  background-color: var(--es-surface);
+  box-shadow: var(--es-panel-shadow);
+  font-size: 0.8rem;
+}
+
+.md-typeset .admonition:focus-within,
+.md-typeset details:focus-within {
+  box-shadow: var(--es-panel-shadow);
+}
+
+.md-typeset .admonition > .admonition-title,
+.md-typeset details > summary:first-of-type {
+  border: 0;
+  border-radius: 0;
+  background-color: color-mix(in srgb, var(--es-adm) 16%, var(--es-panel));
+  box-shadow:
+    inset var(--es-px) var(--es-px) 0 var(--es-panel-light),
+    inset calc(-1 * var(--es-px)) 0 0 var(--es-panel-shade);
+  font-weight: 700;
+}
+
+.md-typeset .admonition > .admonition-title::before,
+.md-typeset details > summary:first-of-type::before {
+  background-color: var(--es-adm);
+}
+
+.md-typeset details > summary:first-of-type::after {
+  color: var(--es-adm);
+}
+
+.md-typeset :is(.admonition, details):is(.abstract, .quote) {
+  --es-adm: var(--es-hint);
+}
+
+.md-typeset :is(.admonition, details):is(.tip, .success) {
+  --es-adm: var(--es-green);
+}
+
+.md-typeset :is(.admonition, details):is(.warning, .question) {
+  --es-adm: var(--es-gold);
+}
+
+.md-typeset :is(.admonition, details):is(.failure, .danger, .bug) {
+  --es-adm: var(--es-red);
+}
+
+.md-typeset :is(.admonition, details).example {
+  --es-adm: var(--es-violet);
+}
+
+/* ------------------------------------------------------------------ */
+/* Футер, кнопка «наверх», всплывающие подсказки                       */
+/* ------------------------------------------------------------------ */
+
+.md-footer {
+  border-top: var(--es-px) solid var(--es-edge);
+  background-color: var(--es-surface);
+}
+
+.md-footer__link {
+  opacity: 1;
+}
+
+.md-footer__link:hover,
+.md-footer__link:focus-visible {
+  color: var(--es-gold);
+}
+
+.md-footer__title {
+  font-family: var(--es-font-heading);
+  font-weight: 400;
+}
+
+.md-footer-meta {
+  box-shadow: inset 0 var(--es-px) 0 var(--es-cell);
+}
+
+.md-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0.5rem var(--es-px);
+}
+
+.md-social__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--es-cell);
+  box-shadow: var(--es-outline), var(--es-cell-shadow);
+  color: var(--es-text);
+}
+
+/* Тема задаёт значку только max-height: во flex-ссылке WebKit считает такой svg без размеров нулевым.
+   Ширина с запасом под широкие значки, пропорции держит viewBox */
+.md-social__link svg {
+  width: 1rem;
+  height: 0.8rem;
+}
+
+.md-social__link:hover,
+.md-social__link:focus-visible {
+  background: var(--es-cell-hover);
+  color: var(--es-gold);
+}
+
+.md-top,
+.md-top:hover,
+.md-top:focus-visible {
+  border-radius: 0;
+  background-color: var(--es-panel);
+  box-shadow: var(--es-panel-shadow);
+  color: var(--es-text);
+  font-weight: 700;
+}
+
+.md-top:hover,
+.md-top:focus-visible {
+  color: var(--es-gold);
+}
+
+.md-dialog {
+  border-radius: 0;
+  background-color: var(--es-gold);
+}
+
+.md-dialog__inner {
+  color: var(--es-on-gold);
+}
+
+.md-tooltip,
+.md-tooltip2__inner {
+  border-radius: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Главная страница (src/overrides/home.html)                          */
+/* ------------------------------------------------------------------ */
+
+.es-home {
+  background-color: var(--es-night);
+}
+
+.es-home__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 32px;
+  max-width: 61rem;
+  margin: 0 auto;
+  padding: 40px 0.8rem 56px;
+}
+
+.es-home__text {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.es-home__scene {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.es-home__scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.es-home__brand {
+  margin: 0 0 12px;
+  color: var(--es-gold);
+  font-family: var(--es-font-heading);
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.es-home h1 {
+  margin: 0;
+  color: var(--es-text);
+  font-family: var(--es-font-heading);
+  font-size: clamp(52px, 7.4vw, 104px);
+  font-weight: 400;
+  line-height: 0.96;
+  text-shadow: 0 6px 0 var(--es-heading-shadow);
+  text-transform: uppercase;
+}
+
+.es-home h1 span {
+  display: block;
+}
+
+.es-home__lead {
+  max-width: 420px;
+  margin: 28px 0;
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.es-home__wikis,
+.es-home__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.es-home__wikis {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.es-home__wikis .es-button {
+  width: min(360px, calc(100% - 2 * var(--es-px)));
+  min-height: 56px;
+}
+
+.es-home__links {
+  margin-top: 28px;
+}
+
+.es-home__links .es-button {
+  font-size: 15px;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .es-home__inner {
+    padding: 24px 0.8rem 40px;
+  }
+
+  .es-home__lead {
+    margin: 20px 0;
+    font-size: 18px;
+  }
+
+  .es-home__wikis .es-button,
+  .es-home__links .es-button {
+    width: calc(100% - 2 * var(--es-px));
+  }
+
+  .es-home__links {
+    flex-direction: column;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Страница 404 (src/overrides/404.html)                               */
+/* ------------------------------------------------------------------ */
+
+.es-lost {
+  text-align: center;
+}
+
+.es-lost img {
+  width: min(320px, 100%);
+  height: auto;
+}
+
+.es-lost__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Фокус и движение                                                    */
+/* ------------------------------------------------------------------ */
+
+/* !important: Material задаёт свои контуры фокуса более точными селекторами */
+:is(a, button, summary, label, [tabindex], input):focus-visible {
+  outline: var(--es-px) solid var(--es-focus) !important;
+  outline-offset: 5px !important;
+}
+
+/* Внутри прокручиваемых списков внешний контур обрезается */
+:is(.md-nav__link, .md-tabs__link):focus-visible {
+  outline-offset: -3px !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .es-button,
+  .md-typeset .md-button {
+    transition:
+      --es-face var(--es-motion),
+      --es-face-top var(--es-motion),
+      color var(--es-motion);
+  }
+
+  .md-typeset a:not(.md-button),
+  .md-banner a,
+  .md-tabs__link,
+  .md-social__link,
+  .md-footer__link,
+  .md-search__button,
+  .md-typeset tbody tr {
+    transition:
+      color var(--es-motion),
+      background-color var(--es-motion),
+      box-shadow var(--es-motion),
+      text-decoration-color var(--es-motion);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}

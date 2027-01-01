@@ -1,3 +1,8 @@
+---
+search:
+  exclude: true
+---
+
 ## **Что это за сервер?**
 
 [EmpireProjekt](https://empireprojekt.ru) - это SMP (Survival Multiplayer) сервер, который пытается дать игрокам

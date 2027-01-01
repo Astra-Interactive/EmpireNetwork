@@ -1,3 +1,8 @@
+---
+search:
+  exclude: true
+---
+
 [GooglePlay](https://play.google.com/store/apps/details?id=com.makeevrserg.empireprojekt.mobile)
 или [GitHub](https://github.com/makeevrserg/EmpireProjekt-Mobile)
 

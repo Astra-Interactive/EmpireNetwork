@@ -136,8 +136,6 @@ markdown_extensions:
   - pymdownx.tilde
 
 not_in_nav: |
-  gettingstarted/**/*.md
-  gettingstarted/*.md
   vanilla/**/*.md
   vanilla/*.md
 
@@ -170,7 +168,7 @@ nav:
           - "Отличия от обычной игры": smp/mechanics.md
           - "Чат, ссылки, рейтинг": smp/chat.md
           - "Частые вопросы": smp/faq.md
-          - "Правила": gettingstarted/general/rules.md
+          - "Правила": smp/rules.md
   - "EmpireVanilla":
       - vanilla/index.md
       - "Новичку": vanilla/start.md
